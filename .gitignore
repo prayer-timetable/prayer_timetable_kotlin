@@ -1,4 +1,6 @@
 # Gradle / Kotlin
+# Sibling library checked out by CI
+/adhan_kotlin/
 .gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar

@@ -2,10 +2,12 @@
 kotlin = "2.3.20"
 kotlinxDatetime = "0.7.1"
 adhanKotlin = "2.0.2"
+vanniktechMavenPublish = "0.36.0"
 
 [libraries]
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
 adhan-kotlin = { module = "io.github.prayer-timetable:adhan-kotlin", version.ref = "adhanKotlin" }
 
 [plugins]
+vanniktech-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktechMavenPublish" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

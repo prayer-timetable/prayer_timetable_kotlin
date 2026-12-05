@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The sibling library, checked out inside the workspace so the composite
+      # build in settings.gradle.kts picks it up.
+      - uses: actions/checkout@v4
+        with:
+          repository: prayer-timetable/adhan_kotlin
+          path: adhan_kotlin
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: JVM tests (Dart golden parity, Hijri table, rules)
+        run: ./gradlew jvmTest --stacktrace
+
+      - name: Kotlin/Native tests
+        run: ./gradlew linuxX64Test --stacktrace
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: build/reports/tests

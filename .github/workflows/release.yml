@@ -1,0 +1,58 @@
+name: Release
+
+# Publishes every KMP target to GitHub Packages and (when the signing secrets
+# are configured) to Maven Central. macOS is required so the Apple targets are
+# built and uploaded too.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: macos-latest
+    env:
+      GITHUB_ACTOR: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      HAS_SIGNING_KEY: ${{ secrets.SIGNING_KEY != '' }}
+      ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+      ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+      ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+      ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Build adhan-kotlin from source. The published dependency version is
+      # declared in gradle/libs.versions.toml (adhanKotlin).
+      - uses: actions/checkout@v4
+        with:
+          repository: prayer-timetable/adhan_kotlin
+          path: adhan_kotlin
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check the tag matches the project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' build.gradle.kts)
+          tag=${GITHUB_REF_NAME#v}
+          if [ "$version" != "$tag" ]; then
+            echo "tag $tag does not match version $version" >&2
+            exit 1
+          fi
+
+      - name: Publish to GitHub Packages
+        run: ./gradlew publishAllPublicationsToGitHubPackagesRepository --stacktrace
+
+      - name: Publish to Maven Central
+        if: env.HAS_SIGNING_KEY == 'true'
+        run: ./gradlew publishAndReleaseToMavenCentral --stacktrace
