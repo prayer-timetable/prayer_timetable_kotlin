@@ -64,11 +64,12 @@ jobs:
         continue-on-error: true
         run: |
           url="https://maven.pkg.github.com/prayer-timetable/prayer_timetable_kotlin/io/github/prayer-timetable/prayer-timetable/${{ steps.version.outputs.version }}/prayer-timetable-${{ steps.version.outputs.version }}.pom"
-          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${GITHUB_TOKEN}" "$url")
+          code=$(curl -s -o /dev/null -L -w '%{http_code}' -H "Authorization: Bearer ${GITHUB_TOKEN}" "$url")
           echo "GitHub Packages status for this version: $code"
-          if [ "$code" = "200" ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          fi
+          # 200 = served, 302 = redirect to the stored artifact: both mean it exists.
+          case "$code" in
+            200|302) echo "exists=true" >> "$GITHUB_OUTPUT" ;;
+          esac
 
       - name: Publish to GitHub Packages
         if: steps.packages.outputs.exists != 'true' && inputs.target != 'maven-central'
