@@ -54,5 +54,5 @@ jobs:
         run: ./gradlew publishAllPublicationsToGitHubPackagesRepository --stacktrace
 
       - name: Publish to Maven Central
-        if: env.HAS_SIGNING_KEY == 'true'
+        if: env.HAS_CENTRAL == 'true'
         run: ./gradlew publishAndReleaseToMavenCentral --stacktrace
