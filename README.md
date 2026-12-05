@@ -39,6 +39,25 @@ dependencies {
 
 That pulls `io.github.prayer-timetable:adhan-kotlin` transitively.
 
+On GitHub Packages the two libraries are **separate feeds**, so declare both
+(and a token with `read:packages`, even though they are public):
+
+```kotlin
+repositories {
+    listOf(
+        "https://maven.pkg.github.com/prayer-timetable/prayer_timetable_kotlin",
+        "https://maven.pkg.github.com/prayer-timetable/adhan_kotlin",
+    ).forEach { url ->
+        maven(url) {
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+    }
+}
+```
+
 ### Local development
 
 ```bash
