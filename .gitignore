@@ -1,0 +1,26 @@
+# Gradle / Kotlin
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Playgrounds
+scratch/
+
+# Node (JS/Wasm targets)
+node_modules/
+kotlin-js-store/
+.wrangler/
+
+# Dart helper in tools/parity
+tools/parity/.dart_tool/
+tools/parity/pubspec.lock
+
+# OS
+.DS_Store

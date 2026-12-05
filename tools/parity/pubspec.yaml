@@ -1,0 +1,11 @@
+name: parity
+description: Emits golden prayer-timetable data and fixtures for the Kotlin port.
+publish_to: none
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  prayer_timetable:
+    path: ../../../prayer_timetable_dart
+  hijri: ^3.0.0
