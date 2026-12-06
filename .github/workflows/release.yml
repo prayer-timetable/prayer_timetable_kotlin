@@ -34,6 +34,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The sibling library, built from source (the composite build in
+      # settings.gradle.kts picks up ./adhan_kotlin).
+      - uses: actions/checkout@v4
+        with:
+          repository: prayer-timetable/adhan_kotlin
+          path: adhan_kotlin
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
