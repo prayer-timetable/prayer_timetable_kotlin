@@ -26,3 +26,7 @@ tools/parity/pubspec.lock
 
 # OS
 .DS_Store
+./.venv/
+tools/astronomical/.venv/
+__pycache__/
+*.pyc
