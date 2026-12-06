@@ -12,6 +12,14 @@ dates.
 Pure Kotlin `commonMain`, no `expect`/`actual`, no Android SDK. Runtime
 dependencies: `kotlinx-datetime` and `adhan-kotlin` (the sibling port).
 
+**Calculation engine:** the astronomical path does not compute anything itself —
+`TimetableCalc` builds the parameters and delegates to
+[`adhan-kotlin`](../adhan_kotlin)'s `PrayerTimes` (a Kotlin Multiplatform port of
+[`adhan_dart`](https://github.com/prayer-timetable/adhan_dart), itself a port of
+[`Adhan-JS`](https://github.com/batoulapps/adhan-js) by Batoul Apps, MIT). The
+preset tables and lists are consumed verbatim; the jamaah, joining, current/next
+and Hijri logic is what this library adds.
+
 Output is verified identical to the Dart original: 18 golden scenarios
 (astronomical, map and list sources; jamaah offsets, fixed jamaah times and
 joined prayers; DST changes; midnight/`isAfterIsha`; `hijriOffset`;
@@ -73,6 +81,10 @@ the sibling source while the published POM still declares the released
 ## Usage
 
 ### Three sources, one API
+
+One source is a preset table, one is a seconds-based table plus per-city
+offsets, and one is `adhan-kotlin`'s astronomical calculation — the rest of the
+API is identical whichever you pick.
 
 ```kotlin
 import com.prayertimetable.timetable.*
